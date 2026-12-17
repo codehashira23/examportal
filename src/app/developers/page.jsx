@@ -99,7 +99,7 @@ const Developer = () => {
                   
                   {/* Developer Info */}
                   <div className="flex flex-1 flex-col items-center justify-center p-4 text-center">
-                    <h3 className="mb-1 text-xl font-bold text-white">{developer.name}</h3>
+                    <h2 className="mb-1 text-xl font-bold text-white">{developer.name}</h2>
                     <p className="text-sm text-blue-300">{developer.role}</p>
                   </div>
                 </div>

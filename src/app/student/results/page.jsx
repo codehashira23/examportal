@@ -104,13 +104,15 @@ export default function StudentResults() {
                 <TableCell>{result.examId.subject}</TableCell>
                 <TableCell>{result.score}/{result.examId.maxMarks}</TableCell>
                 <TableCell>
-                  <Badge 
+                  <Badge
                     variant={
-                      result.status === 'passed' ? 'success' : 
-                      result.status === 'failed' ? 'destructive' : 
+                      result.status === 'passed' ? 'success' :
+                      result.status === 'failed' ? 'destructive' :
                       'secondary'
                     }
                     className="flex items-center gap-1"
+                    role="status"
+                    aria-label={`Result status: ${result.status === 'passed' ? 'Passed' : result.status === 'failed' ? 'Failed' : 'In Progress'}`}
                   >
                     {result.status === 'passed' ? (
                       <CheckCircle className="h-3 w-3" />
@@ -119,7 +121,9 @@ export default function StudentResults() {
                     ) : (
                       <Clock className="h-3 w-3" />
                     )}
-                    {result.status.toUpperCase()}
+                    <span className="sr-only">
+                      {result.status === 'passed' ? 'Passed' : result.status === 'failed' ? 'Failed' : 'In Progress'}
+                    </span>
                   </Badge>
                 </TableCell>
                 <TableCell>

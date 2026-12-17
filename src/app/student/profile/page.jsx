@@ -140,8 +140,9 @@ export default function StudentProfile() {
               <button
                 onClick={() => setIsEditing(true)}
                 className="px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600"
+                aria-label="Edit profile"
               >
-                Edit Profile
+                <span className="sr-only">Edit profile</span>
               </button>
             )}
           </div>
@@ -152,7 +153,7 @@ export default function StudentProfile() {
               <div className="relative w-32 h-32">
                 <Image
                   src={previewImage}
-                  alt="Profile"
+                  alt={`Profile picture of ${user?.name || 'student'}`}
                   fill
                   className="rounded-full object-cover"
                   onError={() => {

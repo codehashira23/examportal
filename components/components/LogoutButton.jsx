@@ -13,10 +13,13 @@ export default function LogoutButton() {
   }
 
   return (
-    <button onClick={handleLogout} className="bg-green-700 text-white px-3 py-2 rounded-lg shadow-md transition-all duration-300 hover:bg-red-700 hover:scale-105 active:scale-95"
->
+    <button
+      onClick={handleLogout}
+      className="bg-green-700 text-white px-3 py-2 rounded-lg shadow-md transition-all duration-300 hover:bg-red-700 hover:scale-105 active:scale-95"
+      aria-label="Logout"
+    >
       <IoLogOutOutline className="size-5 "  />
-    
+
     </button>
   );
 }

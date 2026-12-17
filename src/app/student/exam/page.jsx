@@ -5,8 +5,8 @@ export default function AvailableExams() {
       <div className="p-6 bg-white shadow-md rounded-lg">
         <h2 className="text-xl font-semibold">Upcoming Exams</h2>
         <ul className="list-disc ml-6 mt-2">
-          <li>Math Exam - <button className="text-blue-600 underline">Start</button></li>
-          <li>Physics Exam - <button className="text-blue-600 underline">Start</button></li>
+          <li>Math Exam - <button className="text-blue-600 underline" aria-label="Start Math Exam">Start</button></li>
+          <li>Physics Exam - <button className="text-blue-600 underline" aria-label="Start Physics Exam">Start</button></li>
         </ul>
       </div>
     </div>

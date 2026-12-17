@@ -80,47 +80,53 @@ export default function StudentDashboard() {
         <h1 className="text-3xl font-bold text-gray-800 mb-2">
         Happy to have you onboard {user?.name || 'Student'}!
         </h1>
-        <p className="text-gray-600">
+        <p className="text-gray-800">
           You have attempted {recentExams.length} exams so far.
         </p>
       </div>
 
       {/* Quick Actions */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-        <Link href="/student/exams" className="bg-blue-500 hover:bg-blue-600 text-white rounded-lg p-6 shadow-md transition duration-200">
-          <div className="flex items-center space-x-3">
-            <span className="text-2xl">📘</span>
-            <div>
-              <h3 className="font-semibold">Take an Exam</h3>
-              <p className="text-sm text-blue-100">Start a new exam</p>
+      <div className="mb-8">
+        <h2 className="text-xl font-semibold text-gray-900 mb-4">Quick Actions</h2>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <Link href="/student/exams" className="bg-blue-600 hover:bg-blue-700 text-white rounded-lg p-6 shadow-md transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
+            <div className="flex items-center space-x-3">
+              <span className="sr-only">Take an Exam</span>
+              <span className="text-2xl">📘</span>
+              <div>
+                <span className="font-semibold block">Take an Exam</span>
+                <p className="text-sm text-white">Start a new exam</p>
+              </div>
             </div>
-          </div>
-        </Link>
+          </Link>
 
-        <Link href="/student/results" className="bg-green-500 hover:bg-green-600 text-white rounded-lg p-6 shadow-md transition duration-200">
-          <div className="flex items-center space-x-3">
-            <span className="text-2xl">📜</span>
-            <div>
-              <h3 className="font-semibold">View Results</h3>
-              <p className="text-sm text-green-100">Check your exam scores</p>
+          <Link href="/student/results" className="bg-green-700 hover:bg-green-800 text-white rounded-lg p-6 shadow-md transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-500">
+            <div className="flex items-center space-x-3">
+              <span className="sr-only">View Results</span>
+              <span className="text-2xl">📜</span>
+              <div>
+                <span className="font-semibold block">View Results</span>
+                <p className="text-sm text-white">Check your exam scores</p>
+              </div>
             </div>
-          </div>
-        </Link>
+          </Link>
 
-        <Link href="/student/profile" className="bg-purple-500 hover:bg-purple-600 text-white rounded-lg p-6 shadow-md transition duration-200">
-          <div className="flex items-center space-x-3">
-            <span className="text-2xl">👤</span>
-            <div>
-              <h3 className="font-semibold">View Profile</h3>
-              <p className="text-sm text-purple-100">Manage your account</p>
+          <Link href="/student/profile" className="bg-purple-600 hover:bg-purple-700 text-white rounded-lg p-6 shadow-md transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500">
+            <div className="flex items-center space-x-3">
+              <span className="sr-only">View Profile</span>
+              <span className="text-2xl">👤</span>
+              <div>
+                <span className="font-semibold block">View Profile</span>
+                <p className="text-sm text-white">Manage your account</p>
+              </div>
             </div>
-          </div>
-        </Link>
+          </Link>
+        </div>
       </div>
 
       {/* Recent Exams Section */}
       <div className="bg-white rounded-lg shadow-md p-6">
-        <h2 className="text-xl font-semibold text-gray-800 mb-4">Recently Attempted Exams</h2>
+        <h2 className="text-xl font-semibold text-gray-900 mb-4">Recently Attempted Exams</h2>
         
         {error && (
           <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
@@ -129,17 +135,17 @@ export default function StudentDashboard() {
         )}
 
         {recentExams.length === 0 ? (
-          <p className="text-gray-500 text-center py-4">No exams attempted yet.</p>
+          <p className="text-gray-800 text-center py-4">No exams attempted yet.</p>
         ) : (
           <div className="overflow-x-auto">
             <table className="min-w-full divide-y divide-gray-200">
               <thead className="bg-gray-50">
                 <tr>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Exam Name</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Subject</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Score</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-800 uppercase tracking-wider">Exam Name</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-800 uppercase tracking-wider">Subject</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-800 uppercase tracking-wider">Date</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-800 uppercase tracking-wider">Score</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-800 uppercase tracking-wider">Status</th>
                 </tr>
               </thead>
               <tbody className="bg-white divide-y divide-gray-200">

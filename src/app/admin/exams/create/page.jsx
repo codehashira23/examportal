@@ -181,9 +181,10 @@ export default function CreateExam() {
       <form onSubmit={handleSubmit} className="bg-white p-6 rounded-lg shadow-md">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
           <div>
-            <label className="block mb-1">Title</label>
-            <input 
-              type="text" 
+            <label htmlFor="exam-title" className="block mb-1">Title</label>
+            <input
+              type="text"
+              id="exam-title"
               name="title"
               className="w-full border rounded p-2"
               value={examData.title}
@@ -192,9 +193,10 @@ export default function CreateExam() {
             />
           </div>
           <div>
-            <label className="block mb-1">Subject</label>
-            <input 
-              type="text" 
+            <label htmlFor="exam-subject" className="block mb-1">Subject</label>
+            <input
+              type="text"
+              id="exam-subject"
               name="subject"
               className="w-full border rounded p-2"
               value={examData.subject}
@@ -203,9 +205,10 @@ export default function CreateExam() {
             />
           </div>
           <div>
-            <label className="block mb-1">Duration (minutes)</label>
-            <input 
-              type="number" 
+            <label htmlFor="exam-duration" className="block mb-1">Duration (minutes)</label>
+            <input
+              type="number"
+              id="exam-duration"
               name="duration"
               className="w-full border rounded p-2"
               value={examData.duration}
@@ -215,9 +218,10 @@ export default function CreateExam() {
             />
           </div>
           <div>
-            <label className="block mb-1">Max Marks</label>
-            <input 
-              type="number" 
+            <label htmlFor="exam-max-marks" className="block mb-1">Max Marks</label>
+            <input
+              type="number"
+              id="exam-max-marks"
               name="maxMarks"
               className="w-full border rounded p-2"
               value={examData.maxMarks}
@@ -227,8 +231,9 @@ export default function CreateExam() {
             />
           </div>
           <div className="col-span-2">
-            <label className="block mb-1">Instructions</label>
-            <textarea 
+            <label htmlFor="exam-instructions" className="block mb-1">Instructions</label>
+            <textarea
+              id="exam-instructions"
               name="instructions"
               className="w-full border rounded p-2"
               value={examData.instructions}
@@ -237,8 +242,9 @@ export default function CreateExam() {
             />
           </div>
           <div className="col-span-2">
-            <label className="block mb-1">Rules (Optional)</label>
-            <textarea 
+            <label htmlFor="exam-rules" className="block mb-1">Rules (Optional)</label>
+            <textarea
+              id="exam-rules"
               name="rules"
               className="w-full border rounded p-2"
               value={examData.rules}
@@ -250,7 +256,7 @@ export default function CreateExam() {
 
         {/* Questions Section */}
         <div className="mb-6">
-          <h3 className="text-lg font-bold mb-4">Add Questions</h3>
+          <h2 className="text-lg font-bold mb-4">Add Questions</h2>
           
           {/* Current Question Form - Moved outside the main form */}
         </div>
@@ -295,10 +301,10 @@ export default function CreateExam() {
           >
             Cancel
           </Link>
-          <button 
+          <button
             type="submit"
             disabled={loading}
-            className={`${loading ? 'bg-green-400' : 'bg-green-500 hover:bg-green-700'} text-white font-bold py-2 px-4 rounded`}
+            className={`${loading ? 'bg-green-400' : 'bg-green-700 hover:bg-green-800'} text-white font-bold py-2 px-4 rounded`}
           >
             {loading ? 'Creating...' : 'Create Exam'}
           </button>
@@ -308,8 +314,9 @@ export default function CreateExam() {
       {/* Question Form - Separated from main form */}
       <div className="bg-gray-50 p-4 rounded mb-4 mt-4">
         <div className="mb-4">
-          <label className="block mb-1">Question</label>
+          <label htmlFor="question-input" className="block mb-1">Question</label>
           <textarea
+            id="question-input"
             className="w-full border rounded p-2"
             value={currentQuestion.question}
             onChange={(e) => setCurrentQuestion({...currentQuestion, question: e.target.value})}
@@ -323,12 +330,20 @@ export default function CreateExam() {
             <div key={index} className="flex items-center gap-2 mb-2">
               <input
                 type="radio"
+                id={`option-${index}-correct`}
                 checked={currentQuestion.correctOption === index}
                 onChange={() => setCurrentQuestion({...currentQuestion, correctOption: index})}
                 className="mr-2"
               />
+              <label htmlFor={`option-${index}-correct`} className="sr-only">
+                Mark as correct answer
+              </label>
+              <label htmlFor={`option-${index}-text`} className="sr-only">
+                Option {index + 1}
+              </label>
               <input
                 type="text"
+                id={`option-${index}-text`}
                 className="flex-1 border rounded p-2"
                 value={option}
                 onChange={(e) => {
@@ -346,6 +361,7 @@ export default function CreateExam() {
                     setCurrentQuestion({...currentQuestion, options: newOptions});
                   }}
                   className="text-red-500"
+                  aria-label={`Remove option ${index + 1}`}
                 >
                   Remove
                 </button>
@@ -361,7 +377,8 @@ export default function CreateExam() {
                   options: [...currentQuestion.options, '']
                 });
               }}
-              className="text-blue-500"
+              className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded"
+              aria-label="Add Option"
             >
               Add Option
             </button>
@@ -369,9 +386,10 @@ export default function CreateExam() {
         </div>
 
         <div className="mb-4">
-          <label className="block mb-1">Marks</label>
+          <label htmlFor="question-marks" className="block mb-1">Marks</label>
           <input
             type="number"
+            id="question-marks"
             className="w-full border rounded p-2"
             value={currentQuestion.marks}
             onChange={(e) => setCurrentQuestion({...currentQuestion, marks: Number(e.target.value)})}
@@ -382,7 +400,7 @@ export default function CreateExam() {
         <button
           type="button"
           onClick={handleAddQuestion}
-          className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded"
+          className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded"
         >
           Add Question
         </button>

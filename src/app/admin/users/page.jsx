@@ -123,6 +123,7 @@ export default function ManageUsers() {
                         setShowDeleteModal(true);
                       }}
                       className="text-red-600 hover:text-red-900"
+                      aria-label={`Delete user ${user.name}`}
                     >
                       Delete
                     </button>

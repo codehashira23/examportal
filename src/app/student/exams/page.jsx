@@ -69,10 +69,11 @@ export default function AvailableExams() {
     <div className="container mx-auto px-4 py-8">
       <div className="flex justify-between items-center mb-8">
         <h1 className="text-3xl font-bold text-gray-800">Available Exams</h1>
-        <button 
+        <button
           onClick={handleRefresh}
-          className="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 flex items-center gap-2"
+          className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 flex items-center gap-2"
           disabled={loading}
+          aria-label={loading ? 'Cancel refresh' : 'Refresh exams'}
         >
           {loading ? 'Refreshing...' : 'Refresh Exams'}
           {loading && (
@@ -90,25 +91,25 @@ export default function AvailableExams() {
       {exams.length === 0 ? (
         <div className="bg-white rounded-lg shadow-md p-8 text-center">
           <p className="text-gray-500 text-lg">No exams available at the moment.</p>
-          <p className="text-gray-400 mt-2">Check back later or ask your administrator to schedule exams.</p>
+          <p className="text-gray-600 mt-2">Check back later or ask your administrator to schedule exams.</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {exams.map((exam) => (
             <div key={exam.id} className="bg-white rounded-lg shadow-md overflow-hidden">
               <div className="p-6">
-                <h2 className="text-xl font-semibold text-gray-800 mb-2">{exam.title}</h2>
+                <h2 className="text-xl font-semibold text-gray-800 mb-2" id={`exam-${exam.id}-title`}>{exam.title}</h2>
                 <div className="space-y-2 mb-4">
-                  <p className="text-gray-600">
+                  <p className="text-gray-800">
                     <span className="font-medium">Subject:</span> {exam.subject}
                   </p>
-                  <p className="text-gray-600">
+                  <p className="text-gray-800">
                     <span className="font-medium">Duration:</span> {exam.duration} minutes
                   </p>
-                  <p className="text-gray-600">
+                  <p className="text-gray-800">
                     <span className="font-medium">Max Marks:</span> {exam.maxMarks}
                   </p>
-                  <p className="text-gray-600">
+                  <p className="text-gray-800">
                     <span className="font-medium">Questions:</span> {exam.questionCount || 'N/A'}
                   </p>
                 </div>
@@ -117,8 +118,13 @@ export default function AvailableExams() {
                   <button
                     onClick={() => toggleInstructions(exam.id)}
                     className="text-blue-600 hover:text-blue-800 text-sm font-medium"
+                    aria-label={
+                      expandedInstructions[exam.id] ? 'Hide instructions' : 'Show instructions'
+                    }
                   >
-                    {expandedInstructions[exam.id] ? 'Hide Instructions' : 'Show Instructions'}
+                    <span className="sr-only">
+                      {expandedInstructions[exam.id] ? 'Hide instructions' : 'Show instructions'}
+                    </span>
                   </button>
                   {expandedInstructions[exam.id] && (
                     <div className="mt-2 text-gray-600 text-sm bg-gray-50 p-3 rounded">
@@ -136,6 +142,7 @@ export default function AvailableExams() {
                     <Link
                       href={`/student/exam/${exam.id}`}
                       className="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-md transition duration-200"
+                      aria-label={`Start exam: ${exam.title}, ${exam.subject}, ${exam.duration} minutes duration`}
                     >
                       Start Exam
                     </Link>

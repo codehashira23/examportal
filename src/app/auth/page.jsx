@@ -190,16 +190,20 @@ export default function AuthPage() {
                 />
               </div>
               <div>
-                <select
-                  value={role}
-                  onChange={(e) => setRole(e.target.value)}
-                  className="w-full px-3 sm:px-4 py-2 sm:py-3 border border-white/10 rounded-lg bg-white/ text-white backdrop-blur-sm focus:outline-none focus:ring-2 focus:ring-black-500 text-sm sm:text-base"
-                  required
-                  style={{ backgroundColor: '#494354', color: 'white' }}
-                >
-                  <option value="student" style={{ backgroundColor: '#494354', color: 'white' }}>Student</option>
-                  <option value="admin" style={{ backgroundColor: '#494354', color: 'white' }}>Admin</option>
-                </select>
+                <div>
+                  <select
+                    value={role}
+                    onChange={(e) => setRole(e.target.value)}
+                    className="w-full px-3 sm:px-4 py-2 sm:py-3 border border-white/10 rounded-lg bg-white/ text-white backdrop-blur-sm focus:outline-none focus:ring-2 focus:ring-black-500 text-sm sm:text-base"
+                    required
+                    style={{ backgroundColor: '#494354', color: 'white' }}
+                    aria-label="User role"
+                  >
+                    <option value="student" style={{ backgroundColor: '#494354', color: 'white' }}>Student</option>
+                    <option value="admin" style={{ backgroundColor: '#494354', color: 'white' }}>Admin</option>
+                  </select>
+                  <span className="sr-only">User role selection</span>
+                </div>
               </div>
               <button
                 type="submit"
@@ -269,7 +273,7 @@ export default function AuthPage() {
                 Sign In
               </button>
               <div className="mt-8 lg:mt-12">
-                <Image src="/logo.png" alt="Exam Portal Logo" width={40} height={40} className="mx-auto opacity-80 lg:w-[60px] lg:h-[60px]" />
+                <Image src="/logo.png" alt="Exam Portal Logo" width={40} height={40} className="mx-auto opacity-80" />
               </div>
             </div>
             
@@ -286,7 +290,7 @@ export default function AuthPage() {
                 Sign Up
               </button>
               <div className="mt-8 lg:mt-12">
-                <Image src="/logo.png" alt="Exam Portal Logo" width={40} height={40} className="mx-auto opacity-80 lg:w-[60px] lg:h-[60px]" />
+                <Image src="/logo.png" alt="Exam Portal Logo" width={40} height={40} className="mx-auto opacity-80" />
               </div>
             </div>
             

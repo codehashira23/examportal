@@ -109,7 +109,7 @@ export default function ContactPage() {
                     </svg>
                   </div>
                   <div>
-                    <h3 className="text-xl font-medium text-white mb-2">Email Us</h3>
+                    <h2 className="text-xl font-medium text-white mb-2">Email Us</h2>
                     <p className="text-white/70 mt-3 mb-1">For support:</p>
                     <p className="text-blue-300 font-medium">support@examportal.com</p>
                   </div>

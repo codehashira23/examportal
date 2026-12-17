@@ -13,7 +13,7 @@ export default function Navbar({ role }) {
       <div className="container flex justify-between h-8 mx-auto">
         {/* Logo / Home Link */}
         <Link href="/" className="flex items-center p-2">
-        <Image src="/logo.png" alt="logo" width={30} height={30} />
+          <Image src="/logo.png" alt="Exam Portal logo" width={30} height={30} />
 
           <span className="text-2xl font-bold tracking-wide ml-2">Exam Portal</span>
         </Link>
@@ -75,9 +75,10 @@ export default function Navbar({ role }) {
         </ul>
 
         {/* Mobile Menu Button */}
-        <button 
+        <button
           className="flex justify-end p-4 md:hidden"
           onClick={() => setIsMenuOpen(!isMenuOpen)}
+          aria-label="Toggle navigation menu"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
